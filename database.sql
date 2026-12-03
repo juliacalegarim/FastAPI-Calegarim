@@ -1,0 +1,19 @@
+CREATE DATABASE IF NOT EXISTS tutores_pets_api;
+USE tutores_pets_api;
+
+CREATE TABLE IF NOT EXISTS tutores (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    nome VARCHAR(100) NOT NULL,
+    telefone VARCHAR(20) NOT NULL
+);
+
+CREATE TABLE IF NOT EXISTS pets (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    nome VARCHAR(100) NOT NULL,
+    especie VARCHAR(50) NOT NULL,
+    tutorId INT NOT NULL,
+    CONSTRAINT fk_pets_tutores
+        FOREIGN KEY (tutorId) REFERENCES tutores(id)
+        ON UPDATE CASCADE
+        ON DELETE RESTRICT
+);
